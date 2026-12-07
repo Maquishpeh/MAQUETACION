@@ -1,0 +1,254 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN DEL DESIGN SYSTEM (Variables y Reset)
+   ========================================================================== */
+:root {
+  /* Paleta de colores corporativa */
+  --color-primario: #2563eb;
+  --color-primario-hover: #1d4ed8;
+  --color-secundario: #5d7faf;
+  --color-secundario-hover: #334155;
+  
+  /* Colores semánticos (Estados y Alertas) */
+  --color-exito: #16a34a;
+  --color-exito-bg: #dcfce7;
+  --color-advertencia: #d97706;
+  --color-advertencia-bg: #fef3c7;
+  --color-error: #ef3131;
+  --color-error-hover: #911515;
+  --color-error-bg: #fee2e2;
+
+  /* Neutros y superficies */
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #64748b;
+  --color-borde: #cbd5e1;
+
+  /* Tipografía y espaciado */
+  --fuente-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radio-borde: 8px;
+  --sombra-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --transicion: all 0.2s ease-in-out;
+}
+
+/* Regla general de modelo de cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+/* Contenedor principal adaptable */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.seccion-ui {
+  background-color: var(--color-superficie);
+  padding: 1.5rem;
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--color-borde);
+  margin-bottom: 2rem;
+}
+
+.seccion-ui h2 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-fondo);
+  color: var(--color-primario);
+}
+
+/* ==========================================================================
+   2. COMPONENTE: BOTONES (Reutilización de clase base .btn)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: var(--transicion);
+  text-decoration: none;
+}
+
+/* Accesibilidad al navegar con teclado (:focus y :focus-visible) */
+.btn:focus,
+.btn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.4);
+  outline-offset: 2px;
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-secundario-hover);
+}
+
+.btn-peligro {
+  background-color: var(--color-error);
+  color: #ffffff;
+}
+
+.btn-peligro:hover {
+  background-color: var(--color-error-hover);
+}
+
+/* ==========================================================================
+   3. COMPONENTE: FORMULARIOS (Inputs y Selects)
+   ========================================================================== */
+.grupo-formulario {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.etiqueta-formulario {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+}
+
+/* Selector agrupado para reutilizar estilos en input y select */
+.control-formulario[type="text"],
+.control-formulario[type="number"],
+select.control-formulario {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  transition: var(--transicion);
+}
+
+/* Estado de foco en campos de formulario */
+.control-formulario:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* ==========================================================================
+   4. COMPONENTE: ALERTAS / BADGES (Urgencia y Estado)
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-alta {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.badge-media {
+  background-color: var(--color-advertencia-bg);
+  color: var(--color-advertencia);
+  border: 1px solid var(--color-advertencia);
+}
+
+.badge-baja {
+  background-color: var(--color-exito-bg);
+  color: var(--color-exito);
+  border: 1px solid var(--color-exito);
+}
+
+/* ==========================================================================
+   5. COMPONENTE: TARJETAS (Cards de Rescate Animal)
+   ========================================================================== */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transicion);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-header {
+  padding: 1rem 1.25rem;
+  background-color: var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-titulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 1.25rem;
+  flex-grow: 1;
+  color: var(--color-texto-suave);
+}
+
+.card-body p + p {
+  margin-top: 0.5rem;
+}
+
+.card-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+.logo-patitas {
+  width: 500px;       /* Aumenta o disminuye este número según qué tan grande la quieras */
+  max-width: 200%;    /* Evita que se desborde en celulares */
+  height: auto;       /* Mantiene la proporción original sin deformarla */
+  border-radius: var(--radio-borde);
+  margin-bottom: 1rem;
+}
