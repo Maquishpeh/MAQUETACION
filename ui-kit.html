@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patitas al Rescate y Adopción Animal - Inicio</title>
+    <!-- Enlace al Design System en CSS3 puro -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .logo-patitas {
+            width: 280px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 1rem auto;
+            border-radius: var(--radio-borde);
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Encabezado global del sitio -->
+        <header class="seccion-ui"> 
+            <img src="patitas.jpg" alt="Logo Patitas al Rescate" class="logo-patitas">
+            <h1>Patitas al Rescate y Adopción Animal</h1>
+            <h2>Tu mejor amigo a un solo pasito</h2>
+            <p>Coordinación de rescates, atención y búsqueda de hogares responsables.</p>
+            
+            <!-- Navegación Interconectada con clases del UI Kit -->
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="btn btn-primario">Inicio</a></li>
+                    <li><a href="reportar.html" class="btn btn-secundario">Reportar un Rescate</a></li>
+                    <li><a href="rescates.html" class="btn btn-secundario">Historial de Rescates</a></li>
+                    <li><a href="ui-kit.html" class="btn btn-peligro">Nuestro amigo</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Contenido principal de la página -->
+        <main>
+            <section class="seccion-ui">
+                <h2>Bienvenidos a Patitas</h2>
+                <p>Aquí coordinaremos las operaciones de rescate en tiempo real, facilitando la comunicación entre rescatistas y la base de datos centralizada de adopciones.</p>
+            </section>
+
+            <section class="seccion-ui">
+                <h2>Nuestro objetivo</h2>
+                <div class="grid-cards">
+                    <article class="card" style="border-top: 4px solid var(--color-primario); padding: 1.5rem;"> 
+                        <h3 style="color: var(--color-primario); margin-bottom: 0.5rem;">🐾 Importancia</h3>
+                        <p style="color: var(--color-texto-suave);">El cuidado de un amigo de patitas es fundamental para mantener su salud y bienestar.</p>
+                    </article>
+
+                    <article class="card" style="border-top: 4px solid var(--color-exito); padding: 1.5rem;">
+                        <h3 style="color: var(--color-exito); margin-bottom: 0.5rem;">♿ Accesibilidad</h3>
+                        <p style="color: var(--color-texto-suave);">Los amigos independientes no necesitan ser personas; con ellos puedes crear hermosos recuerdos de una amistad real sin juzgamiento.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página global -->
+        <footer style="margin-top: 2rem; color: var(--color-texto-suave);">
+            <p>&copy; 2026 Patitas al Rescate y Adopción Animal. Derechos reservados.</p>
+        </footer>
+    </div>
+</body>
+</html>
