@@ -1,9 +1,7 @@
-/* ==========================================================================
-   1. CONFIGURACIÓN DEL DESIGN SYSTEM (Variables y Reset)
-   ========================================================================== */
+/* CONFIGURACIÓN DEL DESIGN SYSTEM (Variables/Reset) */
 :root {
   /* Paleta de colores corporativa */
-  --color-primario: #2563eb;
+  --color-primario: hsla(270, 56%, 72%, 0.547);
   --color-primario-hover: #1d4ed8;
   --color-secundario: #5d7faf;
   --color-secundario-hover: #334155;
@@ -42,7 +40,11 @@
 
 body {
   font-family: var(--fuente-base);
-  background-color: var(--color-fondo);
+  background-image: linear-gradient(rgba(248, 250, 252, 0.88), rgba(248, 250, 252, 0.88)), url("fondopatitas.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--color-texto);
   line-height: 1.6;
   padding: 2rem 1rem;
@@ -69,9 +71,7 @@ body {
   color: var(--color-primario);
 }
 
-/* ==========================================================================
-   2. COMPONENTE: BOTONES (Reutilización de clase base .btn)
-   ========================================================================== */
+/* 2. COMPONENTE: BOTONES */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -87,7 +87,6 @@ body {
   text-decoration: none;
 }
 
-/* Accesibilidad al navegar con teclado (:focus y :focus-visible) */
 .btn:focus,
 .btn:focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.4);
@@ -121,9 +120,7 @@ body {
   background-color: var(--color-error-hover);
 }
 
-/* ==========================================================================
-   3. COMPONENTE: FORMULARIOS (Inputs y Selects)
-   ========================================================================== */
+/* 3. COMPONENTE: FORMULARIOS */
 .grupo-formulario {
   margin-bottom: 1rem;
   display: flex;
@@ -137,7 +134,6 @@ body {
   color: var(--color-texto);
 }
 
-/* Selector agrupado para reutilizar estilos en input y select */
 .control-formulario[type="text"],
 .control-formulario[type="number"],
 select.control-formulario {
@@ -152,16 +148,13 @@ select.control-formulario {
   transition: var(--transicion);
 }
 
-/* Estado de foco en campos de formulario */
 .control-formulario:focus {
   outline: none;
   border-color: var(--color-primario);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* ==========================================================================
-   4. COMPONENTE: ALERTAS / BADGES (Urgencia y Estado)
-   ========================================================================== */
+/* 4. COMPONENTE: ALERTAS / BADGES */
 .badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
@@ -190,9 +183,7 @@ select.control-formulario {
   border: 1px solid var(--color-exito);
 }
 
-/* ==========================================================================
-   5. COMPONENTE: TARJETAS (Cards de Rescate Animal)
-   ========================================================================== */
+/* 5. COMPONENTE: TARJETAS */
 .grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -245,10 +236,141 @@ select.control-formulario {
   gap: 0.5rem;
   justify-content: flex-end;
 }
+
 .logo-patitas {
-  width: 500px;       /* Aumenta o disminuye este número según qué tan grande la quieras */
-  max-width: 200%;    /* Evita que se desborde en celulares */
-  height: auto;       /* Mantiene la proporción original sin deformarla */
+  display: block;
+  margin: 0 auto 1rem auto;
+  width: 500px;
+  max-width: 100%;
+  height: auto;
   border-radius: var(--radio-borde);
-  margin-bottom: 1rem;
+}
+
+/* 6. LAYOUT RESPONSIVO Y NAVEGACION */
+.navbar {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radio-borde);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--sombra-card);
+}
+
+.navbar-marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio-borde);
+  transition: var(--transicion);
+}
+
+.navbar-link:hover,
+.navbar-link.activo {
+  background-color: var(--color-primario-hover);
+}
+
+.grid-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background-color: var(--color-superficie);
+  padding: 1.5rem;
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--color-borde);
+  border-left: 5px solid var(--color-primario);
+  box-shadow: var(--sombra-card);
+}
+
+.kpi-numero {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.grid-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.tabla-responsiva {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-datos {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-datos th,
+.tabla-datos td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-datos th {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Breakpoint Tablet */
+@media (max-width: 992px) {
+  .grid-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Breakpoint Celular (< 768px) */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .navbar-link {
+    display: block;
+    width: 100%;
+  }
+
+  .grid-kpis,
+  .grid-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
 }

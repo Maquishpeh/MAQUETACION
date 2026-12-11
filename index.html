@@ -3,52 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patitas al Rescate y Adopción animal  - Inicio</title>
-     <!-- Enlace al Design System en CSS3 puro --> 
+    <title>Patitas al Rescate y Adopción animal - Inicio</title>
+    <!-- Enlace al Design System en CSS3 puro --> 
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-    <!-- Encabezado global del sitio -->
-    <header> 
-        <img src="patitas.jpg" alt="Logo Patitas al Rescate" width="500">
-        <h1>Patitas al rescate y Adopción Animal</h1>
-        <h2> Tu mejor amigo a un solo pasito</h2>
-        <p>Coordinación de rescates, atención y búsqueda de hogares responsables.</p>
+    <div class="contenedor">
+        <!-- Encabezado global del sitio -->
+        <header class="seccion-ui" style="text-align: center;"> 
+            <img src="patitas.jpg" alt="Logo Patitas al Rescate" class="logo-patitas">
+            <h1>Patitas al rescate y Adopción Animal</h1>
+            <h2>Tu mejor amigo a un solo pasito</h2>
+            <p>Coordinación de rescates, atención y búsqueda de hogares responsables.</p>
+        </header>
+
         <!-- Navegación Interconectada -->
-        <nav>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="reportar.html">Reportar un Rescate</a></li>
-                <li><a href="rescates.html">Historial de Rescates</a></li>
-                 <li><a href="ui-kit.html" class="btn btn-peligro">Catálogo Patitas</a></li>
+        <nav class="navbar">
+            <a href="index.html" class="navbar-marca">🐾 Patitas al Rescate</a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link activo">Inicio</a></li>
+                <li><a href="reportar.html" class="navbar-link">Reportar un Rescate</a></li>
+                <li><a href="rescates.html" class="navbar-link">Historial de Rescates</a></li>
+                <li><a href="ui-kit.html" class="btn btn-peligro">Catálogo Patitas</a></li>
             </ul>
         </nav>
-    </header>
 
-    <!-- Contenido principal de la página -->
-    <main>
-        <section>
-            <h2>Bienvenidos a Patitas</h2>
-            <p>Aquí coordinaremos las operaciones de rescate en tiempo real, facilitando la comunicación entre rescatistas y la base de datos centralizada de adopciones.</p>
-        </section>
-        <section>
-            <h2>Nuestro objetivo</h2>
-            <article> 
-                <h3> Importancia</h3>
-                <p>El cuidado de un amigo de patitas es fundamental para mantener su salud y bienestar.</p>
-            </article>
-            <article>
-                <h3>Accesibilidad</h3>
-                <p>Los amigos independientes no necesitan ser personas; con ellos puedes crear hermosos recuerdos de una amistad real sin juzgamiento.</p>
-            </article>
-        </section>
-    </main>
+        <!-- Contenido principal de la página -->
+        <main>
+            <section class="seccion-ui">
+                <h2>Bienvenidos a Patitas</h2>
+                <p>Aquí coordinaremos las operaciones de rescate en tiempo real, facilitando la comunicación entre rescatistas y la base de datos centralizada de adopciones.</p>
+            </section>
 
-    <!-- Pie de página global -->
-    <footer>
-        <p>&copy; 2026 Patitas al Rescate y Adopción animal. Derechos reservados.</p>
-    </footer>
+            <section class="seccion-ui">
+                <h2>Nuestro objetivo</h2>
+                <div class="grid-cards">
+                    <article class="card"> 
+                        <div class="card-header">
+                            <h3 class="card-titulo">Importancia</h3>
+                            <span class="badge badge-alta">Prioridad</span>
+                        </div>
+                        <div class="card-body">
+                            <p>El cuidado de un amigo de patitas es fundamental para mantener su salud y bienestar.</p>
+                        </div>
+                    </article>
 
+                    <article class="card">
+                        <div class="card-header">
+                            <h3 class="card-titulo">Accesibilidad</h3>
+                            <span class="badge badge-baja">Comunidad</span>
+                        </div>
+                        <div class="card-body">
+                            <p>Los amigos independientes no necesitan ser personas; con ellos puedes crear hermosos recuerdos de una amistad real sin juzgamiento.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página global -->
+        <footer class="seccion-ui" style="text-align: center;">
+            <p>&copy; 2026 Patitas al Rescate y Adopción animal. Derechos reservados.</p>
+        </footer>
+    </div>
 </body>
 </html>
