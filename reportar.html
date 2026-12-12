@@ -8,11 +8,12 @@
 </head>
 <body>
     <div class="contenedor">
-     <header class="stylesheet" href="style.css">
-        <img src="patitas.jpg" alt="Logo Patitas al Rescate" class="logo-patitas" style="width: 500px;">
-
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        <!-- Corrección en la etiqueta de apertura -->
+        <header>
+            <img src="patitas.jpg" alt="Logo Patitas al Rescate" class="logo-patitas" style="max-width: 100%; width: 500px;">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
         </header>
+
         <nav class="navbar">
             <a href="index.html" class="navbar-marca">🐾 Patitas al Rescate</a>
             <ul class="navbar-menu">
@@ -45,7 +46,8 @@
                             
                             <div class="grupo-formulario">
                                 <label for="telefono" class="etiqueta-formulario">Teléfono de Contacto:</label>
-                                <input type="tel" id="telefono" name="telefono" class="control-formulario" required placeholder="Ej. 0999999999">
+                                <!-- Se agregó validación de 10 dígitos -->
+                                <input type="tel" id="telefono" name="telefono" class="control-formulario" required maxlength="10" pattern="[0-9]{10}" placeholder="Ej. 0999999999">
                             </div>
                         </div>
                     </fieldset>
@@ -101,7 +103,7 @@
                     </fieldset>
 
                     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <button type="submit" class="btn btn-primario">Envío Reporte de Rescate</button>
+                        <button type="submit" class="btn btn-primario">Enviar Reporte de Rescate</button>
                         <button type="reset" class="btn btn-secundario">Limpiar Formulario</button>
                     </div>
                 </form>
@@ -114,6 +116,3 @@
     </div>
 </body>
 </html>
-
-    
-   
